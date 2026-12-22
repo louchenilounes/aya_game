@@ -1,4 +1,4 @@
-﻿# Aya
+﻿# Aya_Game
 
 Jeu de plateforme 2D en pixel art, entièrement dessiné par code.
 
