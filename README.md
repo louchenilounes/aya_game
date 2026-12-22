@@ -2,7 +2,7 @@
 
 Jeu de plateforme 2D en pixel art, entièrement dessiné par code.
 
-**Jouer en ligne : https://louchenilounes.github.io/aya/**
+**Jouer en ligne : https://louchenilounes.github.io/aya_game/**
 
 ## Le jeu
 - 4 stages : prairie, montagne, neige et château
