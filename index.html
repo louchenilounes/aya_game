@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aya</title>
+<meta name="claude:search" content="Aya, jeu de plateforme en pixel art à jouer au clavier ou au doigt. Une petite fille aux cheveux noirs traverse quatre stages : prairie, montagne, neige et château, grandit avec du miel, lance des cailloux et affronte un crocodile qui crache du feu. Animation de victoire avec une pluie de pièces d'or.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>Aya</h1>
+    <p>Prairie, montagne, neige… et un crocodile au château</p>
+  </header>
+  <div id="scene"><canvas id="jeu" width="480" height="272" tabindex="0" aria-label="Aya, jeu de plateforme. Appuie sur Entrée ou touche un stage pour jouer."></canvas></div>
+  <div id="manette">
+    <div><button id="tG" class="fleche" data-k="gauche" aria-label="Gauche">◀</button><button id="tD" class="fleche" data-k="droite" aria-label="Droite">▶</button></div>
+    <div><button id="tC" data-k="courir">Courir</button><button id="tL" class="lance" data-k="lancer">Lancer</button><button id="tS" class="saut" data-k="saut">Sauter</button></div>
+  </div>
+  <div class="boutons">
+    <button id="bPause" type="button">Pause</button>
+    <button id="bStages" type="button">Choisir un stage</button>
+    <button id="bSons" type="button" aria-pressed="true">Sons : oui</button>
+    <button id="bMusique" type="button" aria-pressed="true">Musique : oui</button>
+    <button id="bPlein" type="button">Plein écran</button>
+  </div>
+  <ul class="aide">
+    <li><kbd>←</kbd><kbd>→</kbd> ou <kbd>Q</kbd><kbd>D</kbd> se déplacer</li>
+    <li><kbd>Espace</kbd> <kbd>↑</kbd> ou <kbd>Z</kbd> sauter (maintenir : plus haut)</li>
+    <li><kbd>C</kbd> ou <kbd>F</kbd> lancer un caillou</li>
+    <li><kbd>Maj</kbd> ou <kbd>X</kbd> courir</li>
+    <li><kbd>P</kbd> pause</li>
+    <li><kbd>Entrée</kbd> valider</li>
+  </ul>
+  <p class="astuces">Frappe les caisses dorées par en dessous. Le <b>pot de miel</b> fait grandir Aya : elle casse les pierres et résiste à un coup de plus. Le <b>sac de cailloux</b> lui permet de tirer sur les ennemis. Le <b>cœur</b> la protège avec une bulle. Les hérissons piquent : ne saute pas dessus, lance un caillou.</p>
+</main>
+<script src="js/1-outils.js"></script>
+<script src="js/2-sprites.js"></script>
+<script src="js/3-decors.js"></script>
+<script src="js/4-stages.js"></script>
+<script src="js/5-sons.js"></script>
+<script src="js/6-jeu.js"></script>
+<script src="js/7-rendu.js"></script>
+<script src="js/8-principal.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* AYA — couleurs, textes et boutons de la page */
+:root {
+  --nuit: #1b1226; --prune: #2b1e3d; --trait: #55406f;
+  --encre: #fff7ea; --doux: #cdbfe0; --or: #ffd23f; --corail: #ff7a5c; --menthe: #2fb5a8;
+  --titre: "Pixelify Sans", ui-monospace, "Courier New", monospace;
+  --texte: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { background: var(--nuit); }
+body { margin: 0; color: var(--encre); font: 16px/1.5 var(--texte); overflow-x: clip; }
+.page { max-width: 1080px; margin: 0 auto; padding-block: 16px 36px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+h1 { font: 700 clamp(34px, 6vw, 50px)/1.05 var(--titre); margin: 0; color: var(--or); }
+header p { margin: 0; color: var(--doux); }
+#scene { position: relative; aspect-ratio: 480 / 272; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 3px var(--trait), 0 0 0 7px var(--prune); margin: 7px; }
+canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; outline: none; cursor: pointer; }
+#scene:focus-within { box-shadow: 0 0 0 3px var(--or), 0 0 0 7px var(--prune); }
+#scene:fullscreen { margin: 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; display: flex; align-items: center; justify-content: center; }
+#scene:fullscreen canvas { width: min(100vw, calc(100vh * 480 / 272)); height: auto; aspect-ratio: 480 / 272; }
+button { font: 500 16px/1.2 var(--titre); color: var(--encre); background: var(--prune); border: 2px solid var(--trait); border-radius: 6px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+button:hover { border-color: var(--doux); }
+button:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+button[aria-pressed="false"] { color: var(--doux); }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+#manette { display: none; justify-content: space-between; align-items: flex-end; gap: 8px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.tactile #manette { display: flex; }
+#manette div { display: flex; gap: 8px; align-items: flex-end; }
+#manette button { width: 60px; height: 60px; border-radius: 50%; padding: 0; font-size: 13px; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#manette .fleche { font-size: 22px; }
+#manette .saut { width: 74px; height: 74px; border-color: var(--or); font-size: 15px; }
+#manette .lance { border-color: var(--corail); }
+#manette .on { background: var(--trait); }
+.aide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 6px 28px; margin: 6px 0 0; padding: 0; list-style: none; }
+.aide li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--doux); }
+.tactile .aide { display: none; }
+kbd { font: 500 14px/1.4 var(--titre); color: var(--encre); background: var(--prune); border: 1px solid var(--trait); border-bottom-width: 3px; border-radius: 4px; padding: 0 8px; min-width: 1.8em; text-align: center; }
+.astuces { margin: 0; color: var(--doux); max-width: 70ch; }
+.astuces b { color: var(--encre); }
+@media (max-width: 380px) { #manette button { width: 52px; height: 52px; font-size: 12px; } #manette .saut { width: 66px; height: 66px; } #manette, #manette div { gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
